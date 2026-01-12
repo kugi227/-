@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>○○珈琲</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<style>
+  body {
+    font-family: "Yu Mincho", "Hiragino Mincho Pro", serif;
+    background: #f4f1ec;
+    color: #2f2a25;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* ヒーロー部分 */
+  .hero {
+    position: relative;
+    padding: 100px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 450px;
+    background-size: cover;
+    background-position: center;
+    transition: background-image 1s ease-in-out;
+  }
+
+  .hero-text {
+    background-color: rgba(255,255,255,0.9);
+    padding: 30px 40px;
+    border-radius: 12px;
+    text-align: center;
+    max-width: 700px;
+    color: #2f2a25;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+
+  .hero-text h1 {
+    font-size: 2.8rem;
+    margin-bottom: 10px;
+    letter-spacing: 0.1em;
+  }
+
+  .hero-text p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .hero-message {
+    text-align: center;
+    margin-top: 10px;
+    font-size: 1.1rem;
+    color: #6b4f3f;
+    font-weight: bold;
+  }
+
+  section {
+    padding: 30px 20px;
+    max-width: 900px;
+    margin: auto;
+  }
+
+  h2 {
+    border-left: 6px solid #6b4f3f;
+    padding-left: 10px;
+    margin-bottom: 15px;
+  }
+
+  /* メニュー */
+  .menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .menu-item {
+    background: #fff;
+    flex: 1 1 200px;
+    padding: 14px;
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  }
+  .menu-item strong {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 1.1rem;
+  }
+
+  /* 口コミカード */
+  .review {
+    background: #fff;
+    padding: 14px;
+    margin: 14px 0;
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  }
+
+  /* 星評価 */
+  .stars {
+    display: inline-block;
+    font-size: 1.2em;
+    color: #c89b3c;
+    position: relative;
+  }
+
+  .star {
+    display: inline-block;
+    position: relative;
+    width: 1em;
+    height: 1em;
+    overflow: hidden;
+  }
+
+  .star::before {
+    content: "★";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    color: #c89b3c;
+  }
+
+  .star.empty::before { color: #ddd; }
+  .star.half::before { width: 50%; overflow: hidden; color: #c89b3c; }
+
+  /* フォーム */
+  .form {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 30px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  }
+
+  button {
+    padding: 10px 20px;
+    background: #6b4f3f;
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+
+  input, textarea, select {
+    font-size: 1rem;
+    padding: 6px;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 4px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+  }
+</style>
+</head>
+<body>
+
+<!-- ヒーロー -->
+<header class="hero" id="hero">
+  <div class="hero-text">
+    <h1>○○珈琲</h1>
+    <p>昭和レトロな店内と美味しそうな珈琲の香りが漂う街の喫茶店。<br>昔ならではの黒電話などのある懐かし風景</p>
+  </div>
+</header>
+<div class="hero-message">コーヒーを飲んで温まり、最高の時間になりますように</div>
+
+<!-- 店舗情報 -->
+<section class="info">
+  <h2>店舗情報</h2>
+  <p><strong>営業時間：</strong>9:00～20:00</p>
+  <p><strong>住所：</strong>日本の〇△県●◆市●✕区000-00</p>
+</section>
+
+<!-- メニュー -->
+<section>
+  <h2>メニュー</h2>
+  <div class="menu">
+    <div class="menu-item">
+      <strong>ブレンドコーヒー</strong> ¥450
+    </div>
+    <div class="menu-item">
+      <strong>カフェオレ</strong> ¥500
+    </div>
+    <div class="menu-item">
+      <strong>カプチーノ</strong> ¥550
+    </div>
+    <div class="menu-item">
+      <strong>チーズケーキ</strong> ¥400
+    </div>
+    <div class="menu-item">
+      <strong>トーストセット</strong> ¥600
+    </div>
+  </div>
+</section>
+
+<!-- 口コミ -->
+<section>
+  <h2>お客様の口コミ</h2>
+
+  <div class="review">
+    <strong>A男</strong>
+    <p>とても美味しかった</p>
+    <div class="stars" data-rating="5"></div>
+  </div>
+
+  <div class="review">
+    <strong>B子</strong>
+    <p>美味しくてレトロな感じが良かった</p>
+    <div class="stars" data-rating="4.5"></div>
+  </div>
+
+  <!-- 口コミフォーム -->
+  <div class="form">
+    <h3>口コミを追加する</h3>
+    <p>
+      <label>ニックネーム：<br />
+        <input type="text" id="nickname">
+      </label>
+    </p>
+    <p>
+      <label>コメント：<br />
+        <textarea id="comment" rows="3"></textarea>
+      </label>
+    </p>
+    <p>
+      <label>評価：
+        <select id="rating">
+          <option value="5">5.0</option>
+          <option value="4.5">4.5</option>
+          <option value="4">4.0</option>
+          <option value="3.5">3.5</option>
+          <option value="3">3.0</option>
+          <option value="2.5">2.5</option>
+          <option value="2">2.0</option>
+          <option value="1.5">1.5</option>
+          <option value="1">1.0</option>
+          <option value="0.5">0.5</option>
+          <option value="0">0.0</option>
+        </select>
+        /5
+      </label>
+    </p>
+    <button onclick="addReview()">追加</button>
+  </div>
+</section>
+
+<script>
+// 星描画
+function renderStars(rating) {
+  let starsHtml = "";
+  for (let i=1;i<=5;i++){
+    if(rating>=i){starsHtml+='<span class="star"></span>';}
+    else if(rating>=i-0.5){starsHtml+='<span class="star half"></span>';}
+    else{starsHtml+='<span class="star empty"></span>';}
+  }
+  starsHtml += ` (${rating.toFixed(1)})`;
+  return starsHtml;
+}
+document.querySelectorAll('.stars').forEach(s=>{
+  const r=parseFloat(s.dataset.rating);
+  s.innerHTML = renderStars(r);
+});
+
+// 口コミ追加
+function addReview(){
+  const nickname=document.getElementById("nickname").value.trim();
+  const comment=document.getElementById("comment").value.trim();
+  const rating=parseFloat(document.getElementById("rating").value);
+  if(!nickname){alert("ニックネームを入力してください"); return;}
+  if(!comment){alert("コメントを入力してください"); return;}
+  const div=document.createElement("div");
+  div.className="review";
+  div.innerHTML=`<strong>${nickname}</strong><p>${comment}</p><div class="stars" data-rating="${rating}">${renderStars(rating)}</div>`;
+  document.querySelector("section:last-of-type").insertBefore(div,document.querySelector('.form'));
+  document.getElementById("nickname").value="";
+  document.getElementById("comment").value="";
+  document.getElementById("rating").value="5";
+}
+
+// hero画像切り替え
+const heroImages = ['entrance.jpg','coffee.jpg']; // ここに実際の画像ファイル名
+let current=0;
+setInterval(()=>{
+  current = (current+1)%heroImages.length;
+  document.getElementById('hero').style.backgroundImage=`url(${heroImages[current]})`;
+},5000); // 5秒ごとに切り替え
+
+</script>
+
+</body>
+</html>
